@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Client Check-in Template</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; max-width: 900px; margin: auto; line-height: 1.5; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    p { margin: 0 0 12px; }
+    textarea { width: 100%; height: 520px; font-size: 14px; padding: 12px; }
+    button { margin-top: 12px; padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    .hint { font-size: 13px; opacity: 0.8; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Client Check-in Template</h1>
+  <p>Tap the button below to copy the template, then paste it into your Notes app.</p>
+
+  <textarea id="template" readonly>
+Check-in Template 
+
+Weeks on plan -
+Weeks since de-load -
+
+Daily notes if required e.g. Tired, felt flat, good energy ECT.
+Wednesday
+Thursday
+Friday
+Saturday
+Sunday
+Monday
+Tuesday
+Wednesday morning weight -
+
+Daily habit (change as necessary) 
+05:00 wake up
+05:50 cardio
+08:00 meal 1 and work
+12:00 meal 2
+15:30 meal 3
+17:00 finish work
+17:30 gym
+19:00 meal 4
+20:00 meal 5
+22:00 sleep
+
+Use the below to add comments for the overall score system. Input no issue if no comments
+Sleep
+Hunger
+Digestion
+Recovery
+Stress
+Energy Levels
+
+Expenditure and steps 
+Wednesday
+Cardio mins
+Heart rate
+Calories burnt
+Daily steps
+
+Thursday
+Cardio
+HR
+Kcals
+Steps
+
+Friday
+Cardio
+HR
+Kcals
+Steps
+
+Saturday
+Cardio
+HR
+Kcals
+Steps
+
+Sunday
+Cardio
+HR
+Kcals
+Steps
+
+Monday
+Cardio
+HR
+Kcals
+Steps
+
+Tuesday
+Cardio
+HR
+Kcals
+Steps
+  </textarea>
+  <br>
+  <button onclick="copyText()">📋 Copy to Clipboard</button>
+  <div class="hint">If the copy button doesn’t work on older devices, long‑press inside the box and choose “Select All” → “Copy”.</div>
+
+  <script>
+    function copyText() {
+      const text = document.getElementById("template");
+      text.select();
+      text.setSelectionRange(0, 99999); // for mobile
+      navigator.clipboard.writeText(text.value).then(() => {
+        alert("Template copied! You can now paste it into your Notes app.");
+      }).catch(() => {
+        try {
+          document.execCommand('copy');
+          alert("Template copied! You can now paste it into your Notes app.");
+        } catch(e) {
+          alert("Copy failed. Please long‑press, Select All, then Copy.");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
